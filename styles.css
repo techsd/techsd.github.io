@@ -1,0 +1,40 @@
+:root {
+  --bg: #f5f7f3;
+  --ink: #16211c;
+  --muted: #5d6b64;
+  --card: #ffffff;
+  --line: #dbe3dd;
+  --accent: #1e6b52;
+  --accent-2: #284f78;
+  --soft: #e8f1ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, #fbfcfa, var(--bg)); }
+a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 72px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0 28px; }
+.brand { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: 12px; }
+nav a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+nav a:hover { color: var(--ink); border-color: var(--accent); }
+.hero { padding: 56px 0 42px; }
+.eyebrow { margin: 0 0 14px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; }
+h1 { max-width: 980px; margin: 0; font-size: clamp(2.4rem, 6vw, 5.3rem); line-height: .98; letter-spacing: -.04em; }
+h2 { margin: 0 0 14px; font-size: 1.22rem; }
+p, li { line-height: 1.62; color: var(--muted); }
+.lede { max-width: 880px; font-size: 1.2rem; margin: 24px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.button { padding: 11px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; }
+.button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.grid { display: grid; gap: 18px; margin-top: 18px; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card, .band, .note, .english { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 24px; }
+.band, .note, .english { margin-top: 18px; }
+ul { margin: 0; padding-left: 20px; }
+li + li { margin-top: 9px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 10px 13px; color: var(--ink); }
+.note { background: #f0f5f2; }
+.english { background: #f7f8fa; }
+@media (max-width: 860px) { .two, .three { grid-template-columns: 1fr; } .topbar { align-items: flex-start; flex-direction: column; } }
