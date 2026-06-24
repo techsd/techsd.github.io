@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dmytro / techsd | Embedded, RF, Power, Field Systems</title>
-    <meta name="description" content="Головний профіль Дмитра / techsd: embedded, RF/LPWAN, power automation, defensive reverse engineering, field systems, sensor fusion R&D та AI-native engineering." />
+    <title>Dmytro / techsd | embedded, радіо, живлення, польові системи</title>
+    <meta name="description" content="Головний профіль Дмитра / techsd: вбудовані системи, радіозв'язок, автономне живлення, захисний реверс, польова діагностика, сенсори та локальні AI-інструменти." />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -12,76 +12,112 @@
       <header class="topbar">
         <div class="brand">Dmytro / techsd</div>
         <nav>
-          <a href="#focus">Фокуси</a>
-          <a href="#experience">Досвід</a>
-          <a href="#english">EN</a>
-          <a href="https://techsd.github.io/ew-portfolio/">EW mirror</a>
+          <a href="#role">Роль</a>
+          <a href="#pain">Біль</a>
+          <a href="#proof">Докази</a>
+          <a href="#tech">Стики</a>
+          <a href="#osint">OSINT</a>
+          <a href="https://techsd.github.io/ew-portfolio/">EW-дзеркало</a>
         </nav>
       </header>
 
-      <section class="hero">
-        <p class="eyebrow">Головний інженерний профіль</p>
-        <h1>Інженер для систем, де плата, радіо, живлення і польова підтримка змикаються в одну задачу.</h1>
-        <p class="lede">Я працюю на стику embedded, RF/LPWAN, автоматики живлення, defensive reverse engineering, польової діагностики та AI-інструментів. Не продаю себе як “універсального всезнайку”: сильна сторона в тому, що бачу систему цілком і зменшую технічний ризик між її шарами.</p>
+      <section class="hero" id="role">
+        <p class="eyebrow">Головний профіль</p>
+        <h1>Інженер для систем, де плата, прошивка, радіо, живлення і поле стають однією задачею.</h1>
+        <p class="lede">Я корисний там, де проблема не лежить в одному файлі або на одній платі. Треба зрозуміти, як поводиться залізо, що робить прошивка, чому просідає живлення, як живе радіоканал, що видно в телеметрії і як це потім підтримувати без автора поруч.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/techsd">GitHub</a>
           <a class="button" href="https://www.linkedin.com/in/techsd/">LinkedIn</a>
-          <a class="button" href="https://techsd.github.io/ew-portfolio/">EW project mirror</a>
+          <a class="button" href="https://techsd.github.io/ew-portfolio/">EW-дзеркало проєктів</a>
         </div>
       </section>
 
-      <section id="focus" class="grid two">
+      <section class="grid two">
         <article class="card">
           <h2>Куди мене віднести в наймі</h2>
           <ul>
-            <li><b>Embedded / RF systems engineer</b> — інженер вбудованих і радіосистем: мікроконтролери, плати, інтерфейси, радіоканал, живлення.</li>
-            <li><b>Staff / Principal рівень</b> — коли треба бачити всю систему, а не тільки один репозиторій або одну плату.</li>
-            <li><b>MilTech R&D architect</b> — архітектор дослідницьких рішень із чесним розділенням production, prototype, concept і TRL.</li>
-            <li><b>Defensive reverse engineering</b> — захисний реверс прошивок, протоколів і закритих пристроїв у дозволеному контурі.</li>
+            <li><b>Інженер вбудованих і радіосистем.</b> Англійською це часто пишуть як embedded / RF systems engineer: мікроконтролери, плати, інтерфейси, радіоканал, живлення, діагностика.</li>
+            <li><b>Системний інженер рівня Staff / Principal.</b> Тобто не тільки “пишу код”, а бачу ризики між апаратною частиною, прошивкою, мережею, живленням і підтримкою.</li>
+            <li><b>Архітектор R&D-рішень.</b> R&D — дослідницька інженерія: де ще не все готово, але вже треба приймати технічні рішення і не плутати концепт з готовим продуктом.</li>
+            <li><b>Захисний реверс-інжиніринг.</b> Якщо пристрій, протокол або прошивка закриті, я можу розібрати логіку роботи в дозволеному контурі, щоб підтримувати або інтегрувати систему.</li>
           </ul>
         </article>
         <article class="card">
-          <h2>Який біль закриваю</h2>
+          <h2>Ким мене не треба продавати</h2>
           <ul>
-            <li>Знаходжу, де система ламається між залізом, кодом, живленням, радіоканалом і реальною експлуатацією.</li>
-            <li>Переводжу “воно працює тільки коли автор поруч” у схему, телеметрію, журнал рішень і підтримуваний процес.</li>
-            <li>Працюю з неповною документацією, старим обладнанням, закритими контролерами і ресурсними обмеженнями.</li>
-            <li>Передаю ownership команді через документацію, діагностику, playbook і escalation flow.</li>
+            <li>Не “чистий Python-розробник”. Python для мене — інструмент автоматизації, аналізу й перевірок.</li>
+            <li>Не веброзробник у класичному сенсі. Веб-інтерфейс або API можу робити як частину інженерної системи.</li>
+            <li>Не менеджер без технічної глибини. Команду можу вести тоді, коли сам розумію технічний контур.</li>
+            <li>Не “оператор замість інженера”. Польовий досвід важливий саме тому, що він підсилює інженерні рішення.</li>
           </ul>
         </article>
       </section>
 
-      <section class="band">
-        <h2>Стики технологій</h2>
-        <div class="chips">
-          <span>Embedded Linux — Linux на платі, близько до заліза</span>
-          <span>STM32 / NRF52 / ESP32 — мікроконтролери й периферія</span>
-          <span>LoRa / LPWAN — далекий малопотужний радіозв'язок</span>
-          <span>BMS — батарея, протоколи, діагностика, живлення</span>
-          <span>SDR — програмно-кероване радіо для аналізу сигналів</span>
-          <span>Sensor fusion — об'єднання сенсорів</span>
-          <span>Local LLM tooling — локальні мовні моделі для інженерної роботи</span>
+      <section class="band" id="pain">
+        <h2>Який біль закриваю для роботодавця</h2>
+        <div class="grid two compact">
+          <div>
+            <h3>Для CTO або технічного ліда</h3>
+            <ul>
+              <li>Знаходжу місце, де система ламається між залізом, прошивкою, живленням, радіоканалом і реальною експлуатацією.</li>
+              <li>Переводжу “воно працює, але тільки коли автор поруч” у схему, телеметрію, журнал рішень, інструкцію діагностики й підтримуваний процес.</li>
+              <li>Можу зайти в неповну документацію, старе обладнання або закритий контролер і відновити логіку роботи.</li>
+              <li>Розділяю готове, прототип і концепт. Це економить час, гроші й нерви на етапі R&D.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Для HR або рекрутера</h3>
+            <ul>
+              <li>Шукати мене в ролях: вбудовані системи, радіосистеми, автономне живлення, польові системи, захисний реверс, сенсорні R&D-системи.</li>
+              <li>Сильний збіг: defense tech, industrial IoT, battery/power systems, RF/LPWAN, діагностика обладнання, field engineering.</li>
+              <li>Якщо вакансія про “невизначеність”, “немає документації”, “польові умови”, “закритий пристрій”, “треба довести до підтримки” — це близько до мого профілю.</li>
+              <li>Якщо вакансія тільки про CRUD, рекламний веб або абстрактний менеджмент — це не головний напрям.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section id="experience" class="grid three">
-        <article class="card"><h2>ATS / автономне живлення</h2><p>Embedded Linux на ARM64, Smart BMS, акумулятори, генератор, польова мережа, телеметрія і підтримка. Досвід включає 80+ польових вузлів підтримки, 23k LOC, 270+ днів uptime і ріст технічної групи з 1 до 3 інженерів.</p></article>
-        <article class="card"><h2>LoRa / LPWAN</h2><p>NRF52 з GNSS/BLE, Semtech SX1302, AES 128/256 на вбудованому рівні, зміни в LoRa/LoRaWAN-стеку там, де готова інтеграція не закривала задачу.</p></article>
-        <article class="card"><h2>BMS та firmware RE</h2><p>STM32, TI BQ, JKong, I2C/SPI/RS485/Bluetooth. Практична цінність — закритий пристрій перестає бути чорним ящиком для підтримки й інтеграції.</p></article>
-        <article class="card"><h2>Radar maintenance</h2><p>SAAB ARTHUR service-maintenance training у Норвегії, підтримка складної радіолокаційної системи на рівні електроніки й програмного забезпечення.</p></article>
-        <article class="card"><h2>Automotive embedded RE</h2><p>Tesla MCU / Autopilot-related задачі у 2021 році: CAN/LIN, embedded Linux, навігаційна логіка, робота з закритою автомобільною системою.</p></article>
-        <article class="card"><h2>R&D з чесним TRL</h2><p>Acoustic / optical detection, RF localization, sensor fusion, edge CV, autonomous VTOL concepts. Концепт не називається готовим продуктом.</p></article>
+      <section id="proof" class="grid three">
+        <article class="card"><h2>Автономне живлення / ATS</h2><p>Linux на ARM64-платі, силова автоматика, Smart BMS, акумулятори, генератор, MikroTik/Ubiquiti мережа, телеметрія і польова підтримка. Підтверджений масштаб: 80+ польових вузлів підтримки, 23k LOC, 270+ днів uptime, ріст технічної групи з 1 до 3 інженерів.</p></article>
+        <article class="card"><h2>LoRa / LPWAN</h2><p>LoRa / LPWAN — далекий малопотужний радіозв'язок. Досвід: NRF52 з GNSS/BLE, Semtech SX1302, AES 128/256 на вбудованому рівні, зміни в LoRa/LoRaWAN-стеку там, де готова бібліотека не закривала задачу.</p></article>
+        <article class="card"><h2>BMS і прошивки</h2><p>BMS — система керування батареєю. Досвід: TI BQ, JKong, STM32, I2C/SPI/RS485/Bluetooth. Практична цінність: закритий пристрій перестає бути чорним ящиком для інтеграції й підтримки.</p></article>
+        <article class="card"><h2>РЛС SAAB ARTHUR</h2><p>Сервісне навчання в Норвегії: “Service maintenance SAAB”. Це не заявка на роль бойового оператора РЛС, а досвід підтримки складної радіолокаційної системи на рівні електроніки й програмного забезпечення.</p></article>
+        <article class="card"><h2>Автомобільний embedded RE</h2><p>Tesla MCU / Autopilot-related задачі у 2021 році: embedded Linux, CAN/LIN, навігаційна логіка, робота з закритою автомобільною системою без нормального офіційного API.</p></article>
+        <article class="card"><h2>Старе обладнання без документації</h2><p>До 2020 року: пусконалагодження установок 1960-1980-х в Інституті Монокристалів НАН України. Тут важливий навик: відновити логіку роботи з фізичного заліза, коли документація неповна або відсутня.</p></article>
       </section>
 
-      <section class="note">
-        <h2>OPSEC / NDA</h2>
-        <p>Публічно не розкриваю точні частоти, операційні локації, вразливості, тактичні деталі або закриту архітектуру. Але цього достатньо, щоб зрозуміти головне: мій профіль — системна інженерія на стику embedded, RF, power, diagnostics, reverse engineering і field support.</p>
+      <section class="band" id="tech">
+        <h2>Сучасні стики технологій</h2>
+        <div class="chips">
+          <span>STM32 / NRF52 / ESP32 — мікроконтролери, сенсори, зв'язок, периферія</span>
+          <span>Embedded Linux — Linux на платі, сервіси, GPIO/UART, стан заліза</span>
+          <span>CAN / LIN / I2C / SPI / RS485 — інтерфейси між пристроями</span>
+          <span>SDR — програмно-кероване радіо для аналізу сигналів</span>
+          <span>GNU Radio — інструмент для складання й перевірки радіообробки</span>
+          <span>KiCAD / RF PCB — плати й радіочастотна трасировка</span>
+          <span>NanoVNA / антени — вимірювання й практична RF-налагоджуваність</span>
+          <span>Grafana / TimescaleDB — телеметрія й часові дані</span>
+          <span>FastAPI / Flask — API як частина інженерної системи</span>
+          <span>Redis Streams — потокова обробка подій</span>
+          <span>TDOA / GCC-PHAT — алгоритми локалізації джерела сигналу</span>
+          <span>Локальні мовні моделі — аналіз великих технічних корпусів і логів</span>
+        </div>
       </section>
 
-      <section id="english" class="english">
-        <h2>English version</h2>
-        <p>I work on systems where hardware, firmware, RF link, power, telemetry, diagnostics, and field support meet in one place. My value is reducing technical risk between layers and turning fragile prototypes or field setups into systems that can be tested, explained, documented, and handed over.</p>
-        <p>Best role fit: Embedded / RF Systems Engineer, Staff / Principal field-systems engineer, MilTech R&D Architect, Defensive Reverse Engineering, Sensor Fusion R&D, and local AI tooling.</p>
+      <section class="grid two">
+        <article class="card">
+          <h2>R&D без надування</h2>
+          <p>Є напрями TRL 2-3: акустичне й оптичне виявлення, RF localization, sensor fusion, edge CV, автономні VTOL-концепти. TRL — рівень готовності технології. Якщо це концепт, я не називаю його готовим продуктом.</p>
+        </article>
+        <article class="card">
+          <h2>AI як інструмент, не декорація</h2>
+          <p>Локальні мовні моделі, пошук по технічному корпусу, pre-summary hooks, аналіз vault-структур, routing моделей, автоматизація документації. Це корисно там, де багато файлів, логів, протоколів і треба швидко відновити контекст.</p>
+        </article>
+      </section>
+
+      <section class="note" id="osint">
+        <h2>OPSEC / NDA / OSINT</h2>
+        <p>Профіль написаний так, щоб бути корисним для найму, але не збирати зайву OSINT-картину про чутливі контури. Я не публікую точні частоти, операційні локації, маршрути, вразливості, тактичні деталі, закриту архітектуру або прив'язку до конкретних активних підрозділів. Залишаю те, що має цінність для роботодавця: тип задач, рівень системної складності, стек, межі зрілості, масштаб і роль у передачі системи в підтримку.</p>
       </section>
     </main>
   </body>
