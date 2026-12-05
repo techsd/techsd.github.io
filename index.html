@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechSD R&amp;D Lab — DSP, FPGA, RF &amp; Embedded Engineering</title>
-  <meta name="description" content="Full-cycle DSP, FPGA, RF, SDR, and Embedded Systems R&amp;D Engineering by TechSD R&amp;D Lab (11+ years). From KiCad HDI schematics and Vivado RTL to VNA-verified prototypes and COTS cost-down.">
+  <title>TechSD R&amp;D Lab — B2B Hardware, RF &amp; FPGA Engineering Services</title>
+  <meta name="description" content="Outsourced B2B hardware, RF, FPGA, and embedded engineering services. Pre-fab design audits, prototype bring-up, BOM cost-down, and turnkey R&amp;D delivery.">
   <style>
     :root {
       --bg: #0b0f14;
       --surface: #121821;
-      --surface-alt: #18202c;
-      --border: #263244;
+      --surface-alt: #171f2b;
+      --border: #253142;
       --text: #e6edf3;
       --muted: #93a4b8;
       --accent: #38bdf8;
       --accent-dim: rgba(56, 189, 248, 0.12);
       --ok: #34d399;
+      --ok-dim: rgba(52, 211, 153, 0.12);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--sans);
@@ -68,7 +71,7 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       font-size: 0.9rem;
     }
 
@@ -76,7 +79,7 @@
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     .hero {
-      padding: 72px 0 56px;
+      padding: 76px 0 58px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -87,7 +90,7 @@
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--ok);
-      background: rgba(52, 211, 153, 0.1);
+      background: var(--ok-dim);
       border: 1px solid rgba(52, 211, 153, 0.25);
       padding: 5px 12px;
       border-radius: 999px;
@@ -102,17 +105,17 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      line-height: 1.15;
+      font-size: clamp(2rem, 4.2vw, 3.05rem);
+      line-height: 1.14;
       letter-spacing: -0.02em;
-      max-width: 840px;
+      max-width: 860px;
       margin-bottom: 18px;
     }
 
     .lead {
       font-size: 1.12rem;
       color: var(--muted);
-      max-width: 760px;
+      max-width: 740px;
       margin-bottom: 28px;
     }
 
@@ -120,18 +123,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
       border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: var(--sans);
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
@@ -183,47 +188,59 @@
     }
 
     section {
-      padding: 56px 0;
+      padding: 58px 0;
       border-bottom: 1px solid var(--border);
     }
 
     h2 {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       max-width: 720px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 18px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    .card-highlight {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.04) 0%, var(--surface) 100%);
+    }
+
     .card h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--text);
+      line-height: 1.3;
     }
 
     .card p {
@@ -231,95 +248,126 @@
       color: var(--muted);
     }
 
-    .tags {
+    .pkg-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 6px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
     }
 
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.76rem;
+    .pkg-num {
       color: var(--accent);
-      background: var(--accent-dim);
+      font-weight: 700;
+    }
+
+    .pkg-time {
+      color: var(--ok);
+      background: var(--ok-dim);
       padding: 3px 9px;
       border-radius: 6px;
     }
 
-    .case-meta {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--ok);
-    }
-
-    .case-list {
+    .pkg-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
       font-size: 0.9rem;
       color: var(--muted);
+      margin-top: 4px;
     }
 
-    .case-list strong {
+    .pkg-list li strong {
       color: var(--text);
     }
 
-    .ownership-box {
+    .pkg-cta {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .outcome-stat {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ok);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .step-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .trust-strip {
+      margin-top: 24px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 10px;
-      padding: 20px 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .ownership-item strong {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .ownership-item span {
-      font-size: 0.9rem;
+      padding: 18px 22px;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .lab-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .lab-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-    }
-
-    .lab-item strong {
-      display: block;
+    .trust-strip strong {
       color: var(--text);
-      margin-bottom: 4px;
-      font-family: var(--mono);
-      font-size: 0.85rem;
     }
 
-    .lab-item span { color: var(--muted); }
+    .rfq-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .rfq-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .rfq-list li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-family: var(--mono);
+    }
 
     footer {
-      padding: 40px 0;
+      padding: 36px 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .footer-row {
@@ -328,6 +376,15 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .rfq-box { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -341,10 +398,10 @@
     <div class="container nav">
       <div class="brand">TechSD<span>.lab</span></div>
       <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#cases">Case Studies</a>
-        <a href="#repos">Repositories</a>
-        <a href="#lab">Lab &amp; Bench</a>
+        <a href="#problems">Problems Solved</a>
+        <a href="#packages">Services</a>
+        <a href="#outcomes">Client Outcomes</a>
+        <a href="#process">How We Work</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -354,242 +411,224 @@
     <section class="hero">
       <div class="badge">
         <span class="dot"></span>
-        Available for B2B R&amp;D Contracts &amp; Remote Engineering (EU / US / UK / UA)
+        B2B Hardware, RF &amp; FPGA Engineering Services · EU / US / UK / UA
       </div>
-      <h1>DSP, FPGA, RF &amp; Embedded Systems R&amp;D Engineering</h1>
+      <h1>Ship Hardware That Passes Bench &amp; Field Tests—Without Hiring a Full R&amp;D Department.</h1>
       <p class="lead">
-        End-to-end hardware and firmware ownership at TechSD R&amp;D Lab. Turning system requirements into verified hardware across RF front-ends, Vivado RTL, Embedded Linux, and multi-layer KiCad PCBs—built to pass bench metrology and hand off cleanly to your team.
+        We help hardware startups, OEMs, and engineering teams eliminate costly board respins, isolate stubborn RF/FPGA integration bugs, and cut unit BOM cost—delivering verified hardware and clean documentation ready for your team.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=R%26D%20Engineering%20Inquiry">Contact via Email</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/techsd" target="_blank" rel="noopener">LinkedIn Profile</a>
-        <a class="btn btn-secondary" href="https://github.com/techsd" target="_blank" rel="noopener">GitHub (@techsd)</a>
+        <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Service%20Inquiry%20-%20TechSD%20R%26D%20Lab">Request a Technical Quote</a>
+        <a class="btn btn-secondary" href="#packages">Explore Service Packages</a>
       </div>
       <div class="metrics">
         <div class="metric">
           <div class="metric-val">11+ Years</div>
-          <div class="metric-label">Hardware, Firmware, Linux &amp; System Architecture</div>
+          <div class="metric-label">Commercial hardware, firmware, and system delivery</div>
         </div>
         <div class="metric">
-          <div class="metric-val">3+ Years</div>
-          <div class="metric-label">Field-Tested RF, Anti-Jamming &amp; Tactical SDR R&amp;D</div>
+          <div class="metric-val">Up to 57%</div>
+          <div class="metric-label">Verified unit BOM cost reduction on COTS redesigns</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3–7 Days</div>
+          <div class="metric-label">Turnaround for pre-fab design audits &amp; lab verification</div>
         </div>
         <div class="metric">
           <div class="metric-val">2 NATO NSN</div>
-          <div class="metric-label">Certified subsystems with custom-designed electronics</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">Up to 26.5 GHz</div>
-          <div class="metric-label">In-house RF spectrum &amp; VNA bench metrology</div>
+          <div class="metric-label">Certified subsystems delivered with custom electronics</div>
         </div>
       </div>
     </section>
 
-    <section id="ownership">
-      <h2>Engineering Ownership Model</h2>
-      <p class="section-sub">Built for hardware startups and R&amp;D teams that need someone to own the boundary where individual boards work on paper, but the integrated system fails.</p>
-      <div class="ownership-box">
-        <div class="ownership-item">
-          <strong>Cross-Domain Boundary Debugging</strong>
-          <span>Isolating root causes at the hardware / FPGA / Linux / RF interfaces—ADC bus timing, PDN noise coupling, thermal drift, and co-site desense.</span>
-        </div>
-        <div class="ownership-item">
-          <strong>Measurable Acceptance Criteria</strong>
-          <span>Every engagement starts with explicit scope, resource limits, and bench pass/fail gates—delivering VNA, IQ, and RTL test evidence.</span>
-        </div>
-        <div class="ownership-item">
-          <strong>Reproducible Team Handoff</strong>
-          <span>Delivering clean KiCad ERC/DRC-zero packages, Vivado timing-closed bitstreams, diagnostics, and documented operating limits.</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <h2>Engineering Services</h2>
-      <p class="section-sub">Structured for B2B engineering contracts, technical audits, and freelance/part-time principal R&amp;D engagements.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>RF &amp; Microwave Hardware Engineering</h3>
-          <p>Custom RF front-ends, impedance matching, antenna/filter characterization, S-parameter and IQ spectrum measurements, and EMI/EMC pre-compliance diagnostics.</p>
-          <div class="tags">
-            <span class="tag">S11 / S21 VNA</span>
-            <span class="tag">Spectrum IQ</span>
-            <span class="tag">Pre-EMC</span>
-            <span class="tag">Sub-GHz to 20 GHz</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>SDR, DSP &amp; FPGA / RFSoC Development</h3>
-          <p>RTL design, Vivado timing closure, JESD204C / high-throughput IQ streaming, and transceiver integration for software-defined radio, radar, and instrumentation.</p>
-          <div class="tags">
-            <span class="tag">Zynq / Artix-7</span>
-            <span class="tag">Kintex-7</span>
-            <span class="tag">XCZU27DR RFSoC</span>
-            <span class="tag">AD9361 / ADRV9002</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Embedded Systems &amp; Linux Firmware</h3>
-          <p>Bare-metal and RTOS firmware, Linux IIO / custom peripheral drivers, deterministic telemetry links, and board bring-up on industrial SBCs.</p>
-          <div class="tags">
-            <span class="tag">C / C++ / Rust</span>
-            <span class="tag">Linux IIO</span>
-            <span class="tag">STM32 / nRF52</span>
-            <span class="tag">RK3588 / Jetson Orin</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>High-Speed PCB, KiCad EDA &amp; COTS Cost-Down</h3>
-          <p>Multi-layer mixed-signal and HDI VIPPO PCB layout, ultra-low-noise power trees, automated KiCad/BOM verification gates, and COTS refactoring.</p>
-          <div class="tags">
-            <span class="tag">KiCad EDA</span>
-            <span class="tag">12L HDI VIPPO</span>
-            <span class="tag">ULN Power</span>
-            <span class="tag">BOM Cost-Down</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cases">
-      <h2>Sanitized Engineering Case Studies</h2>
-      <p class="section-sub">Representative architecture, FPGA/RF bring-up, and hardware debugging work presented under OPSEC/NDA-safe constraints.</p>
+    <section id="problems">
+      <h2>What You Hire Us to Fix</h2>
+      <p class="section-sub">Most hardware delays happen at the boundary where schematics, FPGA logic, power delivery, and RF physics collide.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="case-meta">RF / TELECOM / COTS REFACTOR</div>
-          <h3>FTTA Remote Mast &amp; Fiber-Split Base Station</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Cut BOM cost and eliminate field power failures in a dual-axis mast station with optical RF/data transport.</li>
-            <li><strong>Stack:</strong> Radxa Zero 3W, SMF / WDM BiDi 1G SFP, MT7612U, RAK3172, LTC4359 hot-swap OR-ing.</li>
-            <li><strong>Result:</strong> 57% BOM cost reduction ($4,752 to $2,033), minimized p95 link latency, and collision-free CAD kinematics.</li>
-          </ul>
+          <h3>Prevent Expensive PCB Respins</h3>
+          <p>Catch incompatible footprints, wrong FPGA bank pinouts, power-sequencing flaws, and vendor datasheet traps before you spend budget on fabrication and assembly.</p>
         </div>
         <div class="card">
-          <div class="case-meta">FPGA / METROLOGY / MIXED-SIGNAL</div>
-          <h3>10 MHz – 15 GHz Dual-Source SFCW VNA</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Reconstruct schematic, machined Al-cavity RF layout, and FPGA capture pipeline for a 2-port stepped-frequency VNA.</li>
-            <li><strong>Stack:</strong> Artix-7 XC7A35T, 2x LMX2594, 2x ADL5802, 2x AD9238 (40 MS/s), KiCad + Vivado.</li>
-            <li><strong>Result:</strong> Resolved 10 ADC bus pinout mismatches across FPGA banks 15/35; production baseline targeting -120 dB dynamic range.</li>
-          </ul>
+          <h3>Unblock Stalled Prototypes</h3>
+          <p>When your PCB team blames firmware and firmware blames RF, we take single-point ownership to isolate root causes and get your unit passing bench acceptance.</p>
         </div>
         <div class="card">
-          <div class="case-meta">DIRECT-RF / RFSOC / HDI PCB</div>
-          <h3>DirectRF / RFSoC 12-Layer HDI Front-End</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Architect a direct-sampling RF digitizer board on microwave laminate with multi-gigabit JESD204C links.</li>
-            <li><strong>Stack:</strong> XCZU27DR RFSoC, 12-layer HDI VIPPO PCB, 32 Gbps JESD204C, low-jitter clock distribution.</li>
-            <li><strong>Result:</strong> Complete PDN target-impedance spec and stackup baseline engineered for minimal clock-tree phase noise.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="case-meta">SDR / ZYNQ PL / VERIFICATION</div>
-          <h3>Tactical Zynq SDR Node &amp; PL Link Probe</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Offload real-time RSSI, SNR, jamming detection, and packet-loss telemetry into FPGA fabric without CPU load.</li>
-            <li><strong>Stack:</strong> Xilinx Zynq SoC, Vivado PL, Linux IIO, QSPI hardware recovery.</li>
-            <li><strong>Result:</strong> 0 DRC timing closure in Vivado with 3,500+ kernel tests and 300+ AXI tests passing (PASS).</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="case-meta">RADAR / PHASED ARRAY / EW</div>
-          <h3>X-Band AESA Radar &amp; CRPA Anti-Jamming</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Implement FPGA beamsteering control, channel BIST calibration, and spatial nulling against interference.</li>
-            <li><strong>Stack:</strong> Artix FPGA, Beamformer ICs, GaN PA, STAP digital null-forming array.</li>
-            <li><strong>Result:</strong> Closed Vivado timings with phase LUTs and bench-verified digital spatial nulling on active jammers.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="case-meta">POWER ELECTRONICS / PULSED HV</div>
-          <h3>ULN SDR Power Matrix &amp; Sub-ns eGaN Driver</h3>
-          <ul class="case-list">
-            <li><strong>Task:</strong> Deliver ultra-clean RF supply rails and sub-nanosecond high-voltage pulses for UWB sensing.</li>
-            <li><strong>Stack:</strong> 6x LT3045 parallel LDO matrix, LTM8053, 4-layer eGaN pulser PCB (KiCad).</li>
-            <li><strong>Result:</strong> 0.33 uV RMS noise floor (&gt;110 dB PSRR), 111-to-62 line BOM compression, and 0 ERC/DRC pulser layout.</li>
-          </ul>
+          <h3>Cut BOM Cost &amp; Lead-Time Risk</h3>
+          <p>Replace scarce, overpriced, or single-vendor components with drop-in commercial alternatives while preserving signal integrity, thermal margins, and link range.</p>
         </div>
       </div>
     </section>
 
-    <section id="repos">
-      <h2>Reference Stack &amp; Curated Repositories</h2>
-      <p class="section-sub">Curated SDR, FPGA, Radar, and KiCad reference repositories maintained under @techsd.</p>
+    <section id="packages">
+      <h2>Productized Engineering Services</h2>
+      <p class="section-sub">Clear scope, fixed deliverables, and measurable pass/fail gates—available as standalone sprints or ongoing B2B subcontracting.</p>
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <div class="pkg-top">
+            <span class="pkg-num">SERVICE 01</span>
+            <span class="pkg-time">3–5 Days</span>
+          </div>
+          <h3>Pre-Fab Schematic, PCB &amp; FPGA Audit</h3>
+          <p>Independent design review before releasing Gerber and BOM files to manufacturing.</p>
+          <ul class="pkg-list">
+            <li><strong>Best for:</strong> Teams preparing prototype or batch PCB orders who want zero-respin confidence.</li>
+            <li><strong>You get:</strong> Annotated issue list, FPGA pinout/clocking check, power-tree review, and Go/No-Go sign-off report.</li>
+          </ul>
+          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2001%20-%20Pre-Fab%20Audit%20Inquiry">Book a Pre-Fab Audit &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="pkg-top">
+            <span class="pkg-num">SERVICE 02</span>
+            <span class="pkg-time">1–2 Weeks</span>
+          </div>
+          <h3>Hardware &amp; RF Troubleshooting / Bring-Up</h3>
+          <p>Hands-on root-cause isolation for boards failing RF, power, timing, or thermal tests.</p>
+          <ul class="pkg-list">
+            <li><strong>Best for:</strong> Stalled prototypes suffering from interference, unstable links, or unexpected board resets.</li>
+            <li><strong>You get:</strong> Bench measurement report (up to 26.5 GHz), rework instructions, and RTL/firmware fixes.</li>
+          </ul>
+          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2002%20-%20Troubleshooting%20%26%20Bring-Up">Request Diagnostics &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="pkg-top">
+            <span class="pkg-num">SERVICE 03</span>
+            <span class="pkg-time">2–4 Weeks</span>
+          </div>
+          <h3>COTS BOM Cost-Down &amp; Redesign Sprint</h3>
+          <p>Engineering refactor to slash per-unit manufacturing cost and eliminate supply bottlenecks.</p>
+          <ul class="pkg-list">
+            <li><strong>Best for:</strong> Hardware teams scaling from prototype to small-batch or serial production.</li>
+            <li><strong>You get:</strong> Verified alternative BOM, updated schematics/layout, and side-by-side performance budget.</li>
+          </ul>
+          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2003%20-%20BOM%20Cost-Down%20Sprint">Start Cost-Down Review &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div class="pkg-top">
+            <span class="pkg-num">SERVICE 04</span>
+            <span class="pkg-time">4–8 Weeks</span>
+          </div>
+          <h3>Turnkey Subsystem R&amp;D (Phase 0–1)</h3>
+          <p>Full-cycle design and bench validation of custom RF, SDR, FPGA, or embedded modules.</p>
+          <ul class="pkg-list">
+            <li><strong>Best for:</strong> Companies needing specialized hardware capability without hiring full-time staff.</li>
+            <li><strong>You get:</strong> Working prototype, clean KiCad/RTL/Linux repositories, test logs, and full IP handoff.</li>
+          </ul>
+          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2004%20-%20Turnkey%20R%26D%20Inquiry">Discuss Subsystem Scope &rarr;</a>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <strong>In-House Verification Lab:</strong> All RF, power, and embedded deliverables are verified on our dedicated bench (spectrum &amp; IQ analysis to 6 GHz, 2-port VNA, signal generation to 20 GHz, power measurement to 26.5 GHz, and FPGA/RFSoC test rigs) before handoff.
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <h2>Client Outcomes &amp; Track Record</h2>
+      <p class="section-sub">Selected sanitized results delivered under NDA—focused on cost saved, risks caught, and production readiness.</p>
       <div class="grid-2">
         <div class="card">
-          <h3><a href="https://github.com/techsd/lora-modulator" target="_blank" rel="noopener">lora-modulator</a></h3>
-          <p>LoRa modulator implementation on Lattice ECP5 FPGA interfacing with the AT86RF215 I/Q radio transceiver.</p>
+          <div class="outcome-stat">57% BOM Cost Reduction</div>
+          <h3>Remote Telecom Base Station Redesign</h3>
+          <p>Replaced overpriced custom assemblies with a modular commercial architecture and optical link isolation. Cut unit BOM from $4,752 to $2,033 while eliminating field power failures.</p>
         </div>
         <div class="card">
-          <h3><a href="https://github.com/techsd/FMCW_Radar_Target_Simulator" target="_blank" rel="noopener">FMCW_Radar_Target_Simulator</a></h3>
-          <p>MATLAB FMCW radar baseband simulator generating multi-target range-Doppler data for radar signal processing and ML.</p>
+          <div class="outcome-stat">Zero-Respin Pre-Fab Catch</div>
+          <h3>High-Frequency Measurement Platform</h3>
+          <p>Audited FPGA-to-converter routing prior to board fabrication and resolved 10 pinout mismatches across memory banks—saving an entire multi-layer PCB spin and weeks of delay.</p>
         </div>
         <div class="card">
-          <h3><a href="https://github.com/techsd/sdrangel" target="_blank" rel="noopener">sdrangel</a></h3>
-          <p>Full-featured SDR Rx/Tx suite supporting PlutoSDR, HackRF, BladeRF, LimeSDR, Airspy, and RTL-SDR hardware.</p>
+          <div class="outcome-stat">44% Fewer BOM Line Items</div>
+          <h3>Low-Noise Power &amp; Surge Protection</h3>
+          <p>Eliminated cascading USB-C/power burnouts and RF supply noise by restructuring power sequencing and filtering, compressing the BOM from 111 to 62 line items with zero layout errors.</p>
         </div>
         <div class="card">
-          <h3><a href="https://github.com/techsd/MINS" target="_blank" rel="noopener">MINS</a></h3>
-          <p>Multisensor-aided inertial navigation system fusing IMU, camera, LiDAR, and GNSS for VIO / GPS-INS / SLAM.</p>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/techsd/esp-sdr-bridge" target="_blank" rel="noopener">esp-sdr-bridge</a></h3>
-          <p>SpyServer and rtl_tcp bridge streaming raw I/Q over USB from ESP32-S3 into SDR++, GNU Radio, and gqrx.</p>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/techsd/OpenESC_20X20" target="_blank" rel="noopener">OpenESC_20X20</a></h3>
-          <p>Open-source 4-in-1 30A 3–6S UAV ESC hardware design in KiCad based on AT32F421.</p>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/techsd/gr-lora" target="_blank" rel="noopener">gr-lora</a></h3>
-          <p>GNU Radio out-of-tree blocks for receiving and decoding LoRa-modulated RF signals on SDR hardware.</p>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/techsd/superpowers" target="_blank" rel="noopener">superpowers</a></h3>
-          <p>Agentic skills framework enforcing disciplined TDD, root-cause debugging, and two-stage engineering code review.</p>
+          <div class="outcome-stat">Procurement Risk Prevented</div>
+          <h3>Vendor Datasheet vs. Firmware Audit</h3>
+          <p>Cross-checked a 371-page manufacturer manual against marketing claims before batch purchasing, uncovering undocumented anti-spoofing behavior before budget was committed.</p>
         </div>
       </div>
     </section>
 
-    <section id="lab">
-      <h2>Lab Equipment &amp; Legal Readiness</h2>
-      <p class="section-sub">Backed by a dedicated RF &amp; FPGA metrology bench, SAAB Maintenance FMCW certification, and official B2B contracting and NDA workflows.</p>
-      <ul class="lab-list">
-        <li class="lab-item">
-          <strong>Spectrum &amp; IQ Analysis</strong>
-          <span>Signal Hound BB60C (9 kHz – 6 GHz, 27 MHz RTBW) for spectral purity and modulation capture.</span>
-        </li>
-        <li class="lab-item">
-          <strong>Vector Network Analysis</strong>
-          <span>2-Port VNA (LibreVNA) with SOLT calibration kits for S11/S21 antenna, filter, and feeder characterization.</span>
-        </li>
-        <li class="lab-item">
-          <strong>High-Frequency Stimulus &amp; Power</strong>
-          <span>Windfreak SynthHD PRO (up to 20 GHz) &amp; LadyBug LB589A power sensor (up to 26.5 GHz).</span>
-        </li>
-        <li class="lab-item">
-          <strong>FPGA / RFSoC &amp; Embedded Bench</strong>
-          <span>Vivado workstation, XCZU27DR RFSoC evaluation, 4-ch 12-bit oscilloscope, SMD &amp; ESD rework.</span>
-        </li>
-      </ul>
+    <section id="process">
+      <h2>How We Work</h2>
+      <p class="section-sub">A transparent, low-risk engagement model built for CTOs and engineering managers.</p>
+      <div class="grid-4">
+        <div class="step-card">
+          <span class="step-num">01 / NDA &amp; SCOPE</span>
+          <h3>Fixed Acceptance Criteria</h3>
+          <p>We sign your NDA, review requirements, and agree on exact deliverables and pass/fail metrics upfront.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02 / HONEST EVIDENCE</span>
+          <h3>No Inflated Claims</h3>
+          <p>Every figure in our reports is explicitly tagged as Bench-Measured, Simulated, or Audited from vendor docs.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03 / GO / NO-GO GATES</span>
+          <h3>Weekly Checkpoints</h3>
+          <p>Short verification gates ensure you see real progress early and never fund a dead-end architecture.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04 / CLEAN HANDOFF</span>
+          <h3>100% IP Ownership</h3>
+          <p>You receive clean design files, source code, test protocols, and documented operating limits for your team.</p>
+        </div>
+      </div>
     </section>
 
     <section id="contact" style="border-bottom: none;">
       <h2>Start a Project</h2>
-      <p class="section-sub">Direct B2B contracts, technical audits, and freelance engagements. Official B2B invoicing and NDA workflows supported.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Project%20Inquiry%20-%20TechSD%20R%26D%20Lab">Send Project Inquiry</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/techsd" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-secondary" href="https://github.com/techsd" target="_blank" rel="noopener">GitHub</a>
+      <p class="section-sub">Direct B2B contracting, official invoicing, and NDA workflows for EU, US, UK, and UA clients.</p>
+      <div class="rfq-box">
+        <div>
+          <h3 style="margin-bottom: 10px;">Send a Brief Technical Inquiry</h3>
+          <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 20px;">
+            Share your current bottleneck or target milestone. We respond within one business day with a proposed scope and timeline.
+          </p>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Service%20Inquiry%20-%20TechSD%20R%26D%20Lab">Send Project Inquiry</a>
+            <button class="btn btn-secondary" type="button" id="copyEmailBtn" onclick="copyContactEmail()">Copy Contact Email</button>
+          </div>
+        </div>
+        <div>
+          <strong style="display: block; font-family: var(--mono); font-size: 0.84rem; color: var(--text); margin-bottom: 10px;">WHAT TO INCLUDE IN YOUR MESSAGE:</strong>
+          <ul class="rfq-list">
+            <li>Which service you need (Audit, Troubleshooting, Cost-Down, or Turnkey R&amp;D)</li>
+            <li>Current project stage (concept, pre-fab schematic, or stalled hardware)</li>
+            <li>Target timeline and whether an NDA is needed before sharing files</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="container">
     <div class="footer-row">
-      <span>&copy; 2026 TechSD R&amp;D Lab</span>
-      <span>Remote Engineering &middot; EU / US / UK / UA</span>
+      <span>&copy; 2026 TechSD R&amp;D Lab · Remote Engineering (EU / US / UK / UA)</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/techsd" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/techsd" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    function copyContactEmail() {
+      const btn = document.getElementById('copyEmailBtn');
+      const addr = 'fpga.amaretto952@passmail.net';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function() {
+          btn.textContent = 'Email Copied';
+          setTimeout(function() { btn.textContent = 'Copy Contact Email'; }, 2000);
+        });
+      } else {
+        window.location.href = 'mailto:' + addr;
+      }
+    }
+  </script>
 </body>
 </html>
