@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechSD R&amp;D Lab — B2B Hardware, RF &amp; FPGA Engineering Services</title>
-  <meta name="description" content="Outsourced B2B hardware, RF, FPGA, and embedded engineering services. Pre-fab design audits, prototype bring-up, BOM cost-down, and turnkey R&amp;D delivery.">
+  <title>TechSD R&amp;D Lab — Independent RF, FPGA &amp; Hardware Engineering</title>
+  <meta name="description" content="Independent B2B hardware, RF, FPGA, and embedded engineering. Pre-fab design audits, prototype bring-up, BOM cost-down, and verified subsystem delivery.">
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #121821;
-      --surface-alt: #171f2b;
-      --border: #253142;
-      --text: #e6edf3;
-      --muted: #93a4b8;
-      --accent: #38bdf8;
-      --accent-dim: rgba(56, 189, 248, 0.12);
-      --ok: #34d399;
-      --ok-dim: rgba(52, 211, 153, 0.12);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #d8e1ec;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -43,11 +43,10 @@
     }
 
     header {
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 20, 0.92);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(8px);
       z-index: 10;
     }
 
@@ -55,16 +54,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 62px;
       gap: 16px;
     }
 
     .brand {
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .brand span { color: var(--accent); }
@@ -75,65 +74,63 @@
       font-size: 0.9rem;
     }
 
-    .nav-links a { color: var(--muted); }
+    .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     .hero {
-      padding: 76px 0 58px;
+      padding: 64px 0 54px;
       border-bottom: 1px solid var(--border);
     }
 
-    .badge {
-      display: inline-flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
       align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--ok);
-      background: var(--ok-dim);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 20px;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.2vw, 3.05rem);
-      line-height: 1.14;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      line-height: 1.15;
       letter-spacing: -0.02em;
-      max-width: 860px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      color: var(--text);
     }
 
     .lead {
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       color: var(--muted);
-      max-width: 740px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      max-width: 600px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 38px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
-      border-radius: 8px;
+      padding: 11px 20px;
+      border-radius: 6px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       border: 1px solid var(--border);
       cursor: pointer;
       font-family: var(--sans);
@@ -142,12 +139,12 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #071018;
+      color: #ffffff;
       border-color: var(--accent);
     }
 
     .btn-primary:hover {
-      background: #67d0fb;
+      background: var(--accent-hover);
       text-decoration: none;
     }
 
@@ -161,190 +158,223 @@
       text-decoration: none;
     }
 
+    .photo-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
+      margin-top: 36px;
     }
 
     .metric {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 16px 18px;
     }
 
     .metric-val {
       font-family: var(--mono);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
     }
 
     .metric-label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
+      line-height: 1.4;
     }
 
     section {
-      padding: 58px 0;
+      padding: 56px 0;
       border-bottom: 1px solid var(--border);
     }
 
     h2 {
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       max-width: 720px;
+      font-size: 0.98rem;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 8px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .card-highlight {
-      border-color: rgba(56, 189, 248, 0.35);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.04) 0%, var(--surface) 100%);
+    .card-featured {
+      border-top: 3px solid var(--accent);
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       color: var(--text);
       line-height: 1.3;
     }
 
     .card p {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .pkg-top {
+    .pkg-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    .pkg-num {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .pkg-id { color: var(--accent); font-weight: 700; }
 
     .pkg-time {
       color: var(--ok);
-      background: var(--ok-dim);
-      padding: 3px 9px;
-      border-radius: 6px;
+      background: var(--ok-soft);
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 4px;
     }
 
     .pkg-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.9rem;
+      gap: 7px;
+      font-size: 0.89rem;
       color: var(--muted);
       margin-top: 4px;
     }
 
-    .pkg-list li strong {
-      color: var(--text);
-    }
+    .pkg-list strong { color: var(--text); }
 
-    .pkg-cta {
+    .pkg-link {
       margin-top: auto;
       padding-top: 10px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
     }
 
-    .outcome-stat {
+    .stat-tag {
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--ok);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .chart-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .chart-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
     .step-card {
-      background: var(--surface-alt);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
+      border-radius: 8px;
+      padding: 18px;
     }
 
     .step-num {
       font-family: var(--mono);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
 
-    .step-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
+    .step-card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.87rem; color: var(--muted); }
 
-    .step-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .trust-strip {
-      margin-top: 24px;
+    .bench-note {
+      margin-top: 20px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 18px 22px;
-      font-size: 0.92rem;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .trust-strip strong {
-      color: var(--text);
-    }
+    .bench-note strong { color: var(--text); }
 
     .rfq-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 28px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 28px;
       align-items: center;
     }
@@ -353,21 +383,22 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.92rem;
+      gap: 9px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
     .rfq-list li::before {
-      content: "→ ";
+      content: "— ";
       color: var(--accent);
       font-family: var(--mono);
+      font-weight: 700;
     }
 
     footer {
-      padding: 36px 0;
+      padding: 32px 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .footer-row {
@@ -378,18 +409,17 @@
       gap: 16px;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
+    .footer-links { display: flex; gap: 18px; }
 
-    @media (max-width: 760px) {
-      .rfq-box { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .metrics, .rfq-box {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 48px 0 40px; }
+      .hero { padding: 44px 0 36px; }
     }
   </style>
 </head>
@@ -398,10 +428,10 @@
     <div class="container nav">
       <div class="brand">TechSD<span>.lab</span></div>
       <nav class="nav-links">
-        <a href="#problems">Problems Solved</a>
-        <a href="#packages">Services</a>
-        <a href="#outcomes">Client Outcomes</a>
-        <a href="#process">How We Work</a>
+        <a href="#services">Services</a>
+        <a href="#outcomes">Evidence</a>
+        <a href="#bench">Bench</a>
+        <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -409,30 +439,36 @@
 
   <main class="container">
     <section class="hero">
-      <div class="badge">
-        <span class="dot"></span>
-        B2B Hardware, RF &amp; FPGA Engineering Services · EU / US / UK / UA
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">B2B Engineering Contracts · EU / US / UK / UA</span>
+          <h1>Independent RF, FPGA &amp; Hardware Engineering — Pre-Fab Audit to Verified Prototype.</h1>
+          <p class="lead">
+            Direct principal-level execution for hardware startups and OEMs. We catch schematic and FPGA pinout faults before fabrication, debug stalled prototypes on the bench, and cut unit BOM cost without sacrificing RF margin.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Service%20Inquiry%20-%20TechSD%20R%26D%20Lab">Request Scope &amp; Quote</a>
+            <a class="btn btn-secondary" href="#services">View Service Packages</a>
+          </div>
+        </div>
+        <figure class="photo-frame">
+          <img src="assets/bench-rf-enclosure.jpg" alt="Machined aluminum RF enclosure with inline SMA attenuators and coaxial patch cables on ESD bench" width="1200" height="670">
+          <figcaption class="photo-caption">Conducted RF bench verification — shielded aluminum enclosure, inline SMA attenuators, torque-controlled interconnects.</figcaption>
+        </figure>
       </div>
-      <h1>Ship Hardware That Passes Bench &amp; Field Tests—Without Hiring a Full R&amp;D Department.</h1>
-      <p class="lead">
-        We help hardware startups, OEMs, and engineering teams eliminate costly board respins, isolate stubborn RF/FPGA integration bugs, and cut unit BOM cost—delivering verified hardware and clean documentation ready for your team.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Service%20Inquiry%20-%20TechSD%20R%26D%20Lab">Request a Technical Quote</a>
-        <a class="btn btn-secondary" href="#packages">Explore Service Packages</a>
-      </div>
+
       <div class="metrics">
         <div class="metric">
           <div class="metric-val">11+ Years</div>
-          <div class="metric-label">Commercial hardware, firmware, and system delivery</div>
+          <div class="metric-label">Hardware, FPGA, RF, and embedded Linux delivery</div>
         </div>
         <div class="metric">
-          <div class="metric-val">Up to 57%</div>
-          <div class="metric-label">Verified unit BOM cost reduction on COTS redesigns</div>
+          <div class="metric-val">-57% BOM</div>
+          <div class="metric-label">Unit cost reduction on COTS station redesign ($4,752 to $2,033)</div>
         </div>
         <div class="metric">
           <div class="metric-val">3–7 Days</div>
-          <div class="metric-label">Turnaround for pre-fab design audits &amp; lab verification</div>
+          <div class="metric-label">Turnaround for pre-fab design audits and bench diagnostics</div>
         </div>
         <div class="metric">
           <div class="metric-val">2 NATO NSN</div>
@@ -441,165 +477,213 @@
       </div>
     </section>
 
-    <section id="problems">
-      <h2>What You Hire Us to Fix</h2>
-      <p class="section-sub">Most hardware delays happen at the boundary where schematics, FPGA logic, power delivery, and RF physics collide.</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Prevent Expensive PCB Respins</h3>
-          <p>Catch incompatible footprints, wrong FPGA bank pinouts, power-sequencing flaws, and vendor datasheet traps before you spend budget on fabrication and assembly.</p>
-        </div>
-        <div class="card">
-          <h3>Unblock Stalled Prototypes</h3>
-          <p>When your PCB team blames firmware and firmware blames RF, we take single-point ownership to isolate root causes and get your unit passing bench acceptance.</p>
-        </div>
-        <div class="card">
-          <h3>Cut BOM Cost &amp; Lead-Time Risk</h3>
-          <p>Replace scarce, overpriced, or single-vendor components with drop-in commercial alternatives while preserving signal integrity, thermal margins, and link range.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="packages">
-      <h2>Productized Engineering Services</h2>
-      <p class="section-sub">Clear scope, fixed deliverables, and measurable pass/fail gates—available as standalone sprints or ongoing B2B subcontracting.</p>
+    <section id="services">
+      <h2>Engineering Services</h2>
+      <p class="section-sub">Fixed-scope sprints or ongoing B2B subcontracting with explicit acceptance gates and full IP transfer.</p>
       <div class="grid-2">
-        <div class="card card-highlight">
-          <div class="pkg-top">
-            <span class="pkg-num">SERVICE 01</span>
+        <div class="card card-featured">
+          <div class="pkg-meta">
+            <span class="pkg-id">SERVICE 01</span>
             <span class="pkg-time">3–5 Days</span>
           </div>
           <h3>Pre-Fab Schematic, PCB &amp; FPGA Audit</h3>
-          <p>Independent design review before releasing Gerber and BOM files to manufacturing.</p>
+          <p>Independent design review before releasing Gerber and BOM files to fabrication.</p>
           <ul class="pkg-list">
-            <li><strong>Best for:</strong> Teams preparing prototype or batch PCB orders who want zero-respin confidence.</li>
-            <li><strong>You get:</strong> Annotated issue list, FPGA pinout/clocking check, power-tree review, and Go/No-Go sign-off report.</li>
+            <li><strong>Scope:</strong> BGA footprint verification, FPGA bank pinout and clocking checks, power-tree sequencing, and vendor datasheet cross-checks.</li>
+            <li><strong>Deliverable:</strong> Annotated fault register and Go / No-Go release sign-off.</li>
           </ul>
-          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2001%20-%20Pre-Fab%20Audit%20Inquiry">Book a Pre-Fab Audit &rarr;</a>
+          <a class="pkg-link" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2001%20-%20Pre-Fab%20Audit">Book Pre-Fab Audit &rarr;</a>
         </div>
 
         <div class="card">
-          <div class="pkg-top">
-            <span class="pkg-num">SERVICE 02</span>
+          <div class="pkg-meta">
+            <span class="pkg-id">SERVICE 02</span>
             <span class="pkg-time">1–2 Weeks</span>
           </div>
           <h3>Hardware &amp; RF Troubleshooting / Bring-Up</h3>
-          <p>Hands-on root-cause isolation for boards failing RF, power, timing, or thermal tests.</p>
+          <p>Root-cause isolation when a prototype fails RF, power, timing, or thermal acceptance.</p>
           <ul class="pkg-list">
-            <li><strong>Best for:</strong> Stalled prototypes suffering from interference, unstable links, or unexpected board resets.</li>
-            <li><strong>You get:</strong> Bench measurement report (up to 26.5 GHz), rework instructions, and RTL/firmware fixes.</li>
+            <li><strong>Scope:</strong> Co-site desense, PDN noise coupling, ADC/FPGA bus timing, board resets, and Linux/RTOS bring-up.</li>
+            <li><strong>Deliverable:</strong> Bench measurement log (up to 26.5 GHz), rework notes, and RTL/firmware patches.</li>
           </ul>
-          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2002%20-%20Troubleshooting%20%26%20Bring-Up">Request Diagnostics &rarr;</a>
+          <a class="pkg-link" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2002%20-%20Troubleshooting%20%26%20Bring-Up">Request Diagnostics &rarr;</a>
         </div>
 
         <div class="card">
-          <div class="pkg-top">
-            <span class="pkg-num">SERVICE 03</span>
+          <div class="pkg-meta">
+            <span class="pkg-id">SERVICE 03</span>
             <span class="pkg-time">2–4 Weeks</span>
           </div>
           <h3>COTS BOM Cost-Down &amp; Redesign Sprint</h3>
-          <p>Engineering refactor to slash per-unit manufacturing cost and eliminate supply bottlenecks.</p>
+          <p>Hardware refactor to cut per-unit cost and remove single-source supply bottlenecks.</p>
           <ul class="pkg-list">
-            <li><strong>Best for:</strong> Hardware teams scaling from prototype to small-batch or serial production.</li>
-            <li><strong>You get:</strong> Verified alternative BOM, updated schematics/layout, and side-by-side performance budget.</li>
+            <li><strong>Scope:</strong> Component consolidation, commercial COTS substitution, and updated KiCad schematics/layout.</li>
+            <li><strong>Deliverable:</strong> Verified alternative BOM and side-by-side RF/power budget.</li>
           </ul>
-          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2003%20-%20BOM%20Cost-Down%20Sprint">Start Cost-Down Review &rarr;</a>
+          <a class="pkg-link" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2003%20-%20BOM%20Cost-Down">Start Cost-Down Review &rarr;</a>
         </div>
 
         <div class="card">
-          <div class="pkg-top">
-            <span class="pkg-num">SERVICE 04</span>
+          <div class="pkg-meta">
+            <span class="pkg-id">SERVICE 04</span>
             <span class="pkg-time">4–8 Weeks</span>
           </div>
           <h3>Turnkey Subsystem R&amp;D (Phase 0–1)</h3>
-          <p>Full-cycle design and bench validation of custom RF, SDR, FPGA, or embedded modules.</p>
+          <p>Complete design and bench verification of custom RF, SDR, FPGA, or embedded modules.</p>
           <ul class="pkg-list">
-            <li><strong>Best for:</strong> Companies needing specialized hardware capability without hiring full-time staff.</li>
-            <li><strong>You get:</strong> Working prototype, clean KiCad/RTL/Linux repositories, test logs, and full IP handoff.</li>
+            <li><strong>Scope:</strong> Requirements, schematic/PCB, Vivado RTL or embedded firmware, and conducted bench testing.</li>
+            <li><strong>Deliverable:</strong> Working prototype, clean repositories, test report, and 100% IP ownership.</li>
           </ul>
-          <a class="pkg-cta" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2004%20-%20Turnkey%20R%26D%20Inquiry">Discuss Subsystem Scope &rarr;</a>
+          <a class="pkg-link" href="mailto:fpga.amaretto952@passmail.net?subject=Service%2004%20-%20Turnkey%20R%26D">Discuss Subsystem Scope &rarr;</a>
         </div>
-      </div>
-
-      <div class="trust-strip">
-        <strong>In-House Verification Lab:</strong> All RF, power, and embedded deliverables are verified on our dedicated bench (spectrum &amp; IQ analysis to 6 GHz, 2-port VNA, signal generation to 20 GHz, power measurement to 26.5 GHz, and FPGA/RFSoC test rigs) before handoff.
       </div>
     </section>
 
     <section id="outcomes">
-      <h2>Client Outcomes &amp; Track Record</h2>
-      <p class="section-sub">Selected sanitized results delivered under NDA—focused on cost saved, risks caught, and production readiness.</p>
+      <h2>Audited Client Outcomes</h2>
+      <p class="section-sub">Sanitized benchmarks delivered under NDA. Every figure is explicitly separated into Bench-Measured, Simulated, or Datasheet-Audited evidence.</p>
+
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="chart-card">
+          <div class="chart-title">Unit BOM Cost-Down &amp; Part Consolidation</div>
+          <div class="chart-sub">COTS architecture refactor and power-tree simplification (NDA-sanitized)</div>
+          <svg viewBox="0 0 500 220" width="100%" height="auto" role="img" aria-label="Bar chart showing 57 percent BOM cost reduction from 4752 to 2033 USD and 44 percent BOM line-item reduction from 111 to 62 items">
+            <rect x="0" y="0" width="500" height="220" fill="#f8fafc" rx="6"/>
+            <line x1="250" y1="20" x2="250" y2="200" stroke="#d8e1ec" stroke-dasharray="4 4"/>
+            <text x="125" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Unit BOM Cost (USD)</text>
+            <rect x="52" y="55" width="54" height="120" fill="#94a3b8" rx="3"/>
+            <text x="79" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">$4,752</text>
+            <text x="79" y="193" text-anchor="middle" font-size="10" fill="#475569">Baseline</text>
+            <rect x="144" y="124" width="54" height="51" fill="#0369a1" rx="3"/>
+            <text x="171" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">$2,033</text>
+            <text x="171" y="193" text-anchor="middle" font-size="10" fill="#475569">Refactored</text>
+            <rect x="132" y="72" width="78" height="24" fill="#ecfdf5" stroke="#10b981" rx="4"/>
+            <text x="171" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">-57% Cost</text>
+            <text x="375" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Power BOM Line Items</text>
+            <rect x="302" y="58" width="54" height="117" fill="#94a3b8" rx="3"/>
+            <text x="329" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">111</text>
+            <text x="329" y="193" text-anchor="middle" font-size="10" fill="#475569">Baseline</text>
+            <rect x="394" y="110" width="54" height="65" fill="#047857" rx="3"/>
+            <text x="421" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">62</text>
+            <text x="421" y="193" text-anchor="middle" font-size="10" fill="#475569">ULN Matrix</text>
+            <rect x="378" y="64" width="86" height="24" fill="#e0f2fe" stroke="#0369a1" rx="4"/>
+            <text x="421" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">-44% Parts</text>
+          </svg>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Pre-Fab Fault Catches (Before PCB Fabrication)</div>
+          <div class="chart-sub">Critical defects isolated during schematic and silicon audits</div>
+          <svg viewBox="0 0 500 220" width="100%" height="auto" role="img" aria-label="Horizontal bar chart of pre-fab catches: 10 ADC-to-FPGA pinout swaps, 4 mechanical DFM blockers, 1 BGA package mismatch, 1 USB-C PD surge failure mode">
+            <rect x="0" y="0" width="500" height="220" fill="#f8fafc" rx="6"/>
+            <text x="20" y="48" font-size="11" font-weight="600" fill="#0f172a">ADC-FPGA Pinout Swaps</text>
+            <rect x="195" y="34" width="240" height="20" fill="#0369a1" rx="3"/>
+            <text x="444" y="48" font-size="11" font-weight="700" fill="#0f172a">10</text>
+
+            <text x="20" y="92" font-size="11" font-weight="600" fill="#0f172a">Mechanical DFM Blockers</text>
+            <rect x="195" y="78" width="96" height="20" fill="#0369a1" rx="3"/>
+            <text x="300" y="92" font-size="11" font-weight="700" fill="#0f172a">4</text>
+
+            <text x="20" y="136" font-size="11" font-weight="600" fill="#0f172a">BGA Silicon Mismatch</text>
+            <rect x="195" y="122" width="28" height="20" fill="#047857" rx="3"/>
+            <text x="232" y="136" font-size="11" font-weight="700" fill="#0f172a">1 (SBVA484 vs FBVB900)</text>
+
+            <text x="20" y="180" font-size="11" font-weight="600" fill="#0f172a">Power Surge / PD Burnout</text>
+            <rect x="195" y="166" width="28" height="20" fill="#047857" rx="3"/>
+            <text x="232" y="180" font-size="11" font-weight="700" fill="#0f172a">1 (Eliminated pre-batch)</text>
+          </svg>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <div class="outcome-stat">57% BOM Cost Reduction</div>
+          <span class="stat-tag">57% BOM Cost Reduction</span>
           <h3>Remote Telecom Base Station Redesign</h3>
-          <p>Replaced overpriced custom assemblies with a modular commercial architecture and optical link isolation. Cut unit BOM from $4,752 to $2,033 while eliminating field power failures.</p>
+          <p>Replaced custom assemblies with a modular commercial architecture and optical link isolation. Reduced unit BOM from $4,752 to $2,033 while eliminating field power failures and 6th-harmonic co-site desense (&ge;85 dB target isolation).</p>
         </div>
         <div class="card">
-          <div class="outcome-stat">Zero-Respin Pre-Fab Catch</div>
+          <span class="stat-tag">Zero-Respin Pre-Fab Catch</span>
           <h3>High-Frequency Measurement Platform</h3>
-          <p>Audited FPGA-to-converter routing prior to board fabrication and resolved 10 pinout mismatches across memory banks—saving an entire multi-layer PCB spin and weeks of delay.</p>
+          <p>Audited FPGA-to-ADC routing before fabrication and caught 10 pinout mismatches across FPGA banks 15/35, preventing a wasted multi-layer PCB spin and weeks of schedule slip.</p>
         </div>
         <div class="card">
-          <div class="outcome-stat">44% Fewer BOM Line Items</div>
+          <span class="stat-tag">0.33 uV RMS / &gt;110 dB PSRR</span>
           <h3>Low-Noise Power &amp; Surge Protection</h3>
-          <p>Eliminated cascading USB-C/power burnouts and RF supply noise by restructuring power sequencing and filtering, compressing the BOM from 111 to 62 line items with zero layout errors.</p>
+          <p>Removed cascading USB-C PD burnouts and RF supply noise by restructuring power sequencing and filtering, compressing the BOM from 111 to 62 line items with 0 ERC/DRC layout errors.</p>
         </div>
         <div class="card">
-          <div class="outcome-stat">Procurement Risk Prevented</div>
-          <h3>Vendor Datasheet vs. Firmware Audit</h3>
-          <p>Cross-checked a 371-page manufacturer manual against marketing claims before batch purchasing, uncovering undocumented anti-spoofing behavior before budget was committed.</p>
+          <span class="stat-tag">Procurement Risk Prevented</span>
+          <h3>Primary Datasheet vs. Firmware Audit</h3>
+          <p>Audited a 371-page vendor manual against marketing claims prior to batch procurement, identifying undocumented anti-spoofing firmware behavior before hardware budget was spent.</p>
         </div>
       </div>
     </section>
 
+    <section id="bench">
+      <h2>In-House Verification Bench</h2>
+      <p class="section-sub">Real hardware rework, bring-up, and conducted RF measurements prior to client handoff.</p>
+      <div class="grid-2">
+        <figure class="photo-frame">
+          <img src="assets/bench-bringup-vise.jpg" alt="Blue multi-layer RF and FPGA prototype board clamped in aluminum PCB vise with SMA coax cables and ground clips" width="1200" height="896" loading="lazy">
+          <figcaption class="photo-caption">Board bring-up in aluminum PCB vise — SMA coax feeds, grounded test points, shielded RF front-end sections.</figcaption>
+        </figure>
+        <figure class="photo-frame">
+          <img src="assets/bench-prototype-mat.jpg" alt="Green RF prototype PCB with SMA connectors, Kapton tape, solder spool, brass tip cleaner, and flush cutters on ESD mat" width="1200" height="670" loading="lazy">
+          <figcaption class="photo-caption">Manual SMD rework and bodge verification — Kapton thermal tape, coax harness, and bench rework tooling.</figcaption>
+        </figure>
+      </div>
+      <div class="bench-note">
+        <strong>Bench Metrology Coverage:</strong> Spectrum and IQ capture to 6 GHz, 2-port VNA (SOLT-calibrated S11/S21), signal generation to 20 GHz, RF power measurement to 26.5 GHz, 4-channel 12-bit oscilloscope, and Vivado FPGA / RFSoC test rigs.
+      </div>
+    </section>
+
     <section id="process">
-      <h2>How We Work</h2>
-      <p class="section-sub">A transparent, low-risk engagement model built for CTOs and engineering managers.</p>
+      <h2>Engagement Process</h2>
+      <p class="section-sub">Structured for engineering managers and CTOs who need predictable handoffs without management overhead.</p>
       <div class="grid-4">
         <div class="step-card">
           <span class="step-num">01 / NDA &amp; SCOPE</span>
-          <h3>Fixed Acceptance Criteria</h3>
-          <p>We sign your NDA, review requirements, and agree on exact deliverables and pass/fail metrics upfront.</p>
+          <h3>Written Acceptance Criteria</h3>
+          <p>Sign NDA, review existing files, and agree on exact deliverables and pass/fail gates before billing starts.</p>
         </div>
         <div class="step-card">
-          <span class="step-num">02 / HONEST EVIDENCE</span>
+          <span class="step-num">02 / EVIDENCE TAGS</span>
           <h3>No Inflated Claims</h3>
-          <p>Every figure in our reports is explicitly tagged as Bench-Measured, Simulated, or Audited from vendor docs.</p>
+          <p>Every reported metric is tagged as Bench-Measured, Simulated, or Vendor-Audited—zero guesswork.</p>
         </div>
         <div class="step-card">
-          <span class="step-num">03 / GO / NO-GO GATES</span>
-          <h3>Weekly Checkpoints</h3>
-          <p>Short verification gates ensure you see real progress early and never fund a dead-end architecture.</p>
+          <span class="step-num">03 / GO / NO-GO</span>
+          <h3>Short Checkpoints</h3>
+          <p>Weekly verification gates surface blockers early so you never fund a dead-end architecture.</p>
         </div>
         <div class="step-card">
-          <span class="step-num">04 / CLEAN HANDOFF</span>
-          <h3>100% IP Ownership</h3>
-          <p>You receive clean design files, source code, test protocols, and documented operating limits for your team.</p>
+          <span class="step-num">04 / HANDOFF</span>
+          <h3>100% Client IP</h3>
+          <p>Clean KiCad/Altium files, RTL/firmware repositories, bench test logs, and documented operating limits.</p>
         </div>
       </div>
     </section>
 
     <section id="contact" style="border-bottom: none;">
       <h2>Start a Project</h2>
-      <p class="section-sub">Direct B2B contracting, official invoicing, and NDA workflows for EU, US, UK, and UA clients.</p>
+      <p class="section-sub">Direct B2B contracting, official invoicing, and NDA workflows for EU, US, UK, and UA teams.</p>
       <div class="rfq-box">
         <div>
-          <h3 style="margin-bottom: 10px;">Send a Brief Technical Inquiry</h3>
-          <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 20px;">
-            Share your current bottleneck or target milestone. We respond within one business day with a proposed scope and timeline.
+          <h3 style="margin-bottom: 10px;">Send a Technical Inquiry</h3>
+          <p style="color: var(--muted); font-size: 0.93rem; margin-bottom: 20px;">
+            Describe your bottleneck or target milestone. We reply within one business day with proposed scope, timeline, and acceptance criteria.
           </p>
-          <div class="cta-row" style="margin-bottom: 0;">
+          <div class="cta-row">
             <a class="btn btn-primary" href="mailto:fpga.amaretto952@passmail.net?subject=Service%20Inquiry%20-%20TechSD%20R%26D%20Lab">Send Project Inquiry</a>
             <button class="btn btn-secondary" type="button" id="copyEmailBtn" onclick="copyContactEmail()">Copy Contact Email</button>
           </div>
         </div>
         <div>
-          <strong style="display: block; font-family: var(--mono); font-size: 0.84rem; color: var(--text); margin-bottom: 10px;">WHAT TO INCLUDE IN YOUR MESSAGE:</strong>
+          <strong style="display: block; font-family: var(--mono); font-size: 0.8rem; color: var(--text); margin-bottom: 10px;">INCLUDE IN YOUR MESSAGE:</strong>
           <ul class="rfq-list">
-            <li>Which service you need (Audit, Troubleshooting, Cost-Down, or Turnkey R&amp;D)</li>
-            <li>Current project stage (concept, pre-fab schematic, or stalled hardware)</li>
-            <li>Target timeline and whether an NDA is needed before sharing files</li>
+            <li>Service needed (Pre-Fab Audit, Bring-Up, BOM Cost-Down, or Turnkey R&amp;D)</li>
+            <li>Current stage (schematic freeze, stalled prototype, or pre-production)</li>
+            <li>Target schedule and whether you require an NDA before sharing files</li>
           </ul>
         </div>
       </div>
@@ -608,7 +692,7 @@
 
   <footer class="container">
     <div class="footer-row">
-      <span>&copy; 2026 TechSD R&amp;D Lab · Remote Engineering (EU / US / UK / UA)</span>
+      <span>&copy; 2026 TechSD R&amp;D Lab · Independent RF, FPGA &amp; Hardware Engineering</span>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/techsd" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/techsd" target="_blank" rel="noopener">GitHub</a>
